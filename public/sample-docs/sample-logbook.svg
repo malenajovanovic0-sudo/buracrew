@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="800" height="640" font-family="Arial, sans-serif">
+  <rect width="400" height="320" rx="12" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
+  <rect x="0" y="0" width="400" height="60" rx="12" fill="#1a3a5c"/>
+  <rect x="0" y="48" width="400" height="12" fill="#1a3a5c"/>
+  <text x="200" y="35" text-anchor="middle" fill="white" font-size="16" font-weight="bold">MARITIME LOGBOOK</text>
+  <text x="200" y="52" text-anchor="middle" fill="#a8c4e0" font-size="9">SAMPLE — FOR DEMONSTRATION PURPOSES ONLY</text>
+  <text x="24" y="88" fill="#455a64" font-size="8" font-weight="bold">SKIPPER</text>
+  <text x="24" y="102" fill="#1a3a5c" font-size="12">SAMPLE, DEMO USER</text>
+  <rect x="24" y="114" width="352" height="1" fill="#dee2e6"/>
+  <text x="24" y="130" fill="#455a64" font-size="8" font-weight="bold">DATE</text>
+  <text x="110" y="130" fill="#455a64" font-size="8" font-weight="bold">FROM</text>
+  <text x="210" y="130" fill="#455a64" font-size="8" font-weight="bold">TO</text>
+  <text x="320" y="130" fill="#455a64" font-size="8" font-weight="bold">NM</text>
+  <rect x="24" y="133" width="352" height="1" fill="#dee2e6"/>
+  <text x="24" y="148" fill="#78909c" font-size="9">01 Jun 2024</text>
+  <text x="110" y="148" fill="#78909c" font-size="9">Split</text>
+  <text x="210" y="148" fill="#78909c" font-size="9">Dubrovnik</text>
+  <text x="320" y="148" fill="#78909c" font-size="9">85</text>
+  <text x="24" y="164" fill="#78909c" font-size="9">08 Jun 2024</text>
+  <text x="110" y="164" fill="#78909c" font-size="9">Dubrovnik</text>
+  <text x="210" y="164" fill="#78909c" font-size="9">Kotor</text>
+  <text x="320" y="164" fill="#78909c" font-size="9">42</text>
+  <text x="24" y="180" fill="#78909c" font-size="9">15 Jun 2024</text>
+  <text x="110" y="180" fill="#78909c" font-size="9">Kotor</text>
+  <text x="210" y="180" fill="#78909c" font-size="9">Hvar</text>
+  <text x="320" y="180" fill="#78909c" font-size="9">110</text>
+  <text x="24" y="196" fill="#78909c" font-size="9">22 Jun 2024</text>
+  <text x="110" y="196" fill="#78909c" font-size="9">Hvar</text>
+  <text x="210" y="196" fill="#78909c" font-size="9">Split</text>
+  <text x="320" y="196" fill="#78909c" font-size="9">30</text>
+  <rect x="24" y="200" width="352" height="1" fill="#dee2e6"/>
+  <text x="24" y="220" fill="#455a64" font-size="8" font-weight="bold">TOTAL NAUTICAL MILES (SAMPLE)</text>
+  <text x="320" y="220" fill="#1a3a5c" font-size="11" font-weight="bold">267</text>
+  <text x="24" y="244" fill="#455a64" font-size="8" font-weight="bold">VESSEL</text>
+  <text x="24" y="258" fill="#1a3a5c" font-size="11">SAMPLE VESSEL — Sailing Yacht 42ft</text>
+  <text x="24" y="278" fill="#455a64" font-size="8" font-weight="bold">SIGNATURE</text>
+  <line x1="24" y1="304" x2="180" y2="304" stroke="#b0bec5" stroke-width="1"/>
+  <text x="24" y="316" fill="#b0bec5" font-size="8">Skipper Signature</text>
+  <text x="200" y="180" text-anchor="middle" fill="rgba(220,53,69,0.1)" font-size="52" font-weight="bold" transform="rotate(-30 200 180)">SAMPLE</text>
+</svg>

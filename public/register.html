@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign up · BuraCrew</title>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Red Hat Display',sans-serif;font-optical-sizing:auto;overflow-x:clip;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#f0f3f8}
+::selection{background:#fff27d;color:#093c80}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #093c80;outline-offset:2px}
+@media(max-width:900px){body{grid-template-columns:1fr}}
+
+/* Left brand panel */
+.brand{background:#093c80;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:56px 52px;min-height:100vh}
+@media(max-width:900px){.brand{display:none}}
+.brand-glow1{position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,242,125,.13) 0%,transparent 70%);pointer-events:none}
+.brand-glow2{position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(58,99,153,.25) 0%,transparent 70%);pointer-events:none}
+.brand-quote{max-width:340px}
+.brand-quote blockquote{font-size:1.45rem;font-weight:600;color:#fff;line-height:1.3;letter-spacing:-.02em;margin-bottom:20px}
+.brand-quote blockquote span{color:rgba(255,255,255,.45)}
+.brand-quote p{font-size:.875rem;color:rgba(255,255,255,.55);line-height:1.6}
+.brand-bottom{display:flex;gap:24px}
+.brand-stat{display:flex;flex-direction:column}
+.brand-stat strong{font-size:1.4rem;font-weight:600;color:#fff27d}
+.brand-stat span{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.45);margin-top:2px}
+
+/* Wave backdrop */
+.wind{position:absolute;inset:0;pointer-events:none;opacity:.3}
+
+/* Right form */
+.form-side{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;min-height:100vh;background:#fff}
+.form-card{width:100%;max-width:400px}
+
+/* mobile-only header strip — replaces the blank white top with a navy band
+   echoing the desktop brand panel, since that panel is hidden below 900px */
+.mob-header{display:none}
+@media(max-width:900px){
+  /* top-align on mobile — centering a short form in 100vh left a blank gap above the header */
+  .form-side{justify-content:flex-start;padding-top:0}
+  .mob-header{
+    display:block;align-self:stretch;position:relative;overflow:hidden;background:#093c80;
+    margin:0 -24px 32px;padding:22px 24px 26px;
+  }
+  .mob-header-wave{position:absolute;inset:0;opacity:.3}
+  .mob-header-wave img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .mob-back{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.75);text-decoration:none;margin-bottom:18px;transition:color .2s}
+  .mob-back:hover{color:#fff}
+  .mob-header-logo{position:relative;z-index:1;display:block;height:32px;width:auto}
+}
+.form-eyebrow{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:rgba(9,60,128,.5);margin-bottom:8px}
+.form-title{font-size:1.75rem;font-weight:600;color:#2b3537;letter-spacing:-.03em;margin-bottom:6px}
+.form-sub{font-size:.875rem;color:rgba(43,53,55,.6);margin-bottom:36px}
+.field{margin-bottom:18px}
+label{display:block;font-size:.8rem;font-weight:600;color:#2b3537;margin-bottom:6px}
+input{width:100%;border:1.5px solid rgba(9,60,128,.15);border-radius:10px;padding:12px 14px;font-size:.9rem;font-family:'Red Hat Display',sans-serif;color:#2b3537;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:#093c80;box-shadow:0 0 0 3px rgba(9,60,128,.08)}
+.forgot{display:block;text-align:right;font-size:.78rem;font-weight:600;color:#3a6399;text-decoration:none;margin-top:6px}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:50px;background:#093c80;color:#fff;font-size:.9rem;font-weight:600;font-family:'Red Hat Display',sans-serif;border:none;cursor:pointer;margin-top:24px;transition:opacity .2s,transform .2s}
+.btn-primary:hover{opacity:.92;transform:translateY(-1px)}
+.divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:rgba(43,53,55,.35);font-size:.78rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(9,60,128,.1)}
+.demo-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:10px;border:1.5px solid rgba(9,60,128,.2);font-size:.8rem;font-weight:600;color:#093c80;text-decoration:none;transition:background .2s}
+.demo-btn:hover{background:rgba(9,60,128,.05)}
+.signup-row{text-align:center;font-size:.85rem;color:rgba(43,53,55,.6);margin-top:28px}
+.signup-row a{color:#093c80;font-weight:700;text-decoration:none}
+
+/* entrance: brand + form elements rise in sequence */
+.rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.22,.61,.36,1) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}.d4{animation-delay:.32s}.d5{animation-delay:.41s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;animation:none}}
+
+/* signup structure (Sofia's flow, login's skin) */
+.steps{display:flex;gap:8px;margin-bottom:32px}
+.step-pill{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;padding:6px 13px;border-radius:50px;border:1.5px solid rgba(9,60,128,.15);color:rgba(9,60,128,.4);background:#fff;transition:all .3s}
+.step-pill.active{background:#093c80;color:#fff;border-color:#093c80}
+.step-pill.done{background:rgba(9,60,128,.08);color:#093c80;border-color:rgba(9,60,128,.2)}
+.step-num{width:17px;height:17px;border-radius:50%;background:rgba(9,60,128,.12);color:#093c80;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700}
+.step-pill.active .step-num{background:rgba(255,255,255,.25);color:#fff}
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.role-card{padding:20px 16px;border-radius:14px;border:2px solid rgba(9,60,128,.12);background:#fff;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s;text-align:center}
+.role-card:hover{transform:translateY(-2px)}
+.role-card.selected{border-color:#093c80;box-shadow:0 0 0 4px rgba(9,60,128,.08)}
+.role-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#093c80,#3a6399);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.role-icon svg{width:22px;height:22px;stroke:white;stroke-width:2;fill:none}
+.role-title{font-size:.95rem;font-weight:700;color:#2b3537;margin-bottom:4px}
+.role-desc{font-size:.75rem;color:rgba(43,53,55,.6);line-height:1.4}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+select{width:100%;border:1.5px solid rgba(9,60,128,.15);border-radius:10px;padding:12px 14px;font-size:.9rem;font-family:'Red Hat Display',sans-serif;color:#2b3537;outline:none;transition:border-color .2s,box-shadow .2s;background:#fff}
+select:focus{border-color:#093c80;box-shadow:0 0 0 3px rgba(9,60,128,.08)}
+.check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:.8rem;color:rgba(43,53,55,.7)}
+.check-row input[type=checkbox]{width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:#093c80}
+.btn-yellow{background:#fff27d;color:#093c80}
+.btn-disabled{opacity:.4;pointer-events:none}
+.fade-step{animation:rise .5s cubic-bezier(.22,.61,.36,1) both}
+
+/* back to home */
+.back-home{position:absolute;top:28px;left:28px;display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;text-decoration:none;color:rgba(255,255,255,.7);transition:color .2s;z-index:2}
+.back-home:hover{color:#fff}
+.form-side{position:relative}
+.form-side .back-home{color:rgba(9,60,128,.6)}
+.form-side .back-home:hover{color:#093c80}
+@media(max-width:900px){.brand .back-home{display:none}}
+</style>
+</head>
+<body>
+
+<!-- Left brand panel -->
+<div class="brand">
+  <div class="brand-glow1"></div>
+  <div class="brand-glow2"></div>
+  <div class="wind">
+    <img src="/test-wave3-original.svg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center"/>
+  </div>
+  <a href="/marketing-preview.html#/" class="back-home" aria-label="Back to home">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    Back to home
+  </a>
+  <div>
+    <a href="/marketing-preview.html#/" aria-label="BuraCrew home">
+      <img src="/buracrew-cream.svg" alt="BuraCrew" style="height:44px;width:auto"/>
+    </a>
+  </div>
+  <div class="brand-quote rise d2">
+    <blockquote>The verified crew network. <span>Where seasons are built on trust.</span></blockquote>
+    <p>Join the charter companies and crew members already sailing with BuraCrew.</p>
+  </div>
+  <div class="brand-bottom rise d3">
+    <div class="brand-stat"><strong>200+</strong><span>Verified crew</span></div>
+    <div class="brand-stat"><strong>5+</strong><span>Charter partners</span></div>
+    <div class="brand-stat"><strong>4.9</strong><span>Avg. rating</span></div>
+  </div>
+</div>
+
+<!-- Right form -->
+<div class="form-side">
+  <div class="mob-header">
+    <div class="mob-header-wave"><img src="/test-wave3-original.svg" alt=""/></div>
+    <a href="/marketing-preview.html#/" class="mob-back" aria-label="Back to home">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      Back to home
+    </a>
+    <img src="/buracrew-cream.svg" alt="BuraCrew" class="mob-header-logo"/>
+  </div>
+  <div class="form-card">
+    <p class="form-eyebrow rise d1">Create your account</p>
+    <h1 class="form-title rise d2">Join BuraCrew</h1>
+    <p class="form-sub rise d3">Already have an account? <a href="/login.html" style="color:#093c80;font-weight:700">Log in</a></p>
+
+    <div class="steps rise d4">
+      <div class="step-pill active" id="pill1"><span class="step-num">1</span> Account type</div>
+      <div class="step-pill" id="pill2"><span class="step-num">2</span> Your details</div>
+    </div>
+
+    <div id="step1" class="rise d5">
+      <div class="role-cards">
+        <div class="role-card" id="roleCharter" onclick="selectRole('charter')">
+          <div class="role-icon"><svg viewBox="0 0 24 24"><path d="M3 17l9-13 9 13"/><path d="M3 17h18"/><path d="M12 17v4"/></svg></div>
+          <div class="role-title">Charter Company</div>
+          <div class="role-desc">Find verified skippers, hostesses, and crew for your vessels</div>
+        </div>
+        <div class="role-card" id="roleCrew" onclick="selectRole('crew')">
+          <div class="role-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <div class="role-title">Crew</div>
+          <div class="role-desc">Build your verified profile and get discovered by top charters</div>
+        </div>
+      </div>
+      <button class="btn-primary btn-disabled" onclick="goStep2()" id="nextBtn" style="margin-top:0">Continue →</button>
+    </div>
+
+    <div id="step2" style="display:none">
+      <div id="charterFields" style="display:none">
+        <div class="field"><label>Company name</label><input type="text" placeholder="Adriatic Charter Co."/></div>
+      </div>
+      <div id="crewFields" style="display:none">
+        <div class="field-row">
+          <div><label>First name</label><input type="text" placeholder="Ana"/></div>
+          <div><label>Last name</label><input type="text" placeholder="Kovač"/></div>
+        </div>
+      </div>
+      <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com"/></div>
+      <div class="field"><label>Password</label><input type="password" placeholder="Min. 8 characters"/></div>
+      <div class="field"><label>Confirm password</label><input type="password" placeholder="Re-enter password"/></div>
+      <div id="crewFieldsExtra" style="display:none">
+        <div class="field"><label>Primary role</label><select><option>Skipper</option><option>Hostess</option><option>Chef</option><option>Deckhand</option><option>Engineer</option></select></div>
+        <div class="field"><label>Phone number</label><input type="tel" placeholder="+385 91 234 5678"/></div>
+        <div class="field"><label>Referral code <span style="font-weight:400;color:rgba(43,53,55,.5)">(optional)</span></label><input type="text" placeholder="e.g. FRIEND2026"/></div>
+      </div>
+      <div style="margin:18px 0 4px">
+        <div class="check-row"><input type="checkbox" checked/><span>I agree to BuraCrew's <a href="#" style="color:#093c80">Terms of Service</a> and <a href="#" style="color:#093c80">Privacy Policy</a></span></div>
+        <div class="check-row"><input type="checkbox"/><span>Send me updates about new crew and charter opportunities</span></div>
+      </div>
+      <button class="btn-primary btn-yellow" onclick="handleSignup()" style="margin-top:16px">Create account →</button>
+    </div>
+
+    <p class="signup-row">By signing up you agree to our <a href="#" style="color:#093c80;font-weight:700">Terms</a> &amp; <a href="#" style="color:#093c80;font-weight:700">Privacy Policy</a></p>
+  </div>
+</div>
+
+<script>
+let selectedRole=null;
+function selectRole(r){
+  selectedRole=r;
+  document.getElementById('roleCharter').classList.toggle('selected',r==='charter');
+  document.getElementById('roleCrew').classList.toggle('selected',r==='crew');
+  document.getElementById('nextBtn').classList.remove('btn-disabled');
+}
+function goStep2(){
+  if(!selectedRole)return;
+  document.getElementById('step1').style.display='none';
+  const s2=document.getElementById('step2');s2.style.display='block';s2.classList.add('fade-step');
+  document.getElementById('pill1').className='step-pill done';
+  document.getElementById('pill2').className='step-pill active';
+  if(selectedRole==='charter'){
+    document.getElementById('charterFields').style.display='block';
+  } else {
+    document.getElementById('crewFields').style.display='block';
+    document.getElementById('crewFieldsExtra').style.display='block';
+  }
+}
+function handleSignup(){
+  document.getElementById('pill2').className='step-pill done';
+  // straight through — no extra "done" screen. Will point at the real
+  // BuraCrew dashboard once Sofia sends the Lovable connection details.
+  window.location.href='/';
+}
+</script>
+</body>
+</html>

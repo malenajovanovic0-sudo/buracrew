@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-marketing/
+dist-single/
+dist-wetransfer/
+.env
+.env.local
+.env.*.local
+.vercel
+.netlify
+.DS_Store
+*.log

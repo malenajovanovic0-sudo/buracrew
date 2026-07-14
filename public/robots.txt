@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /bura-dashboard-final.html
+Disallow: /sample-docs/
+
+Sitemap: https://buracrew.vercel.app/sitemap.xml

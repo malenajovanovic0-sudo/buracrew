@@ -1,0 +1,16 @@
+# BuraCrew
+
+> BuraCrew is a B2B maritime crew matching platform connecting yacht charter companies with verified skippers and crew across the Adriatic and Mediterranean.
+
+BuraCrew helps charter companies find, book, and manage qualified maritime professionals (skippers, hostesses, chefs, deckhands) through smart matching, verified credentials, integrated messaging, and availability calendars.
+
+## Pages
+
+- [Home](/#/): Overview of the BuraCrew platform, features, and FAQ.
+- [How It Works](/#/how-it-works): Step-by-step guide for skippers and charter companies using BuraCrew.
+- [How It Works for Charters](/#/how-it-works/charters): Eight steps from signup to a fully crewed season.
+- [How It Works for Crew](/#/how-it-works/crew): Seven steps from a verified profile to confirmed bookings.
+- [Charter Partners](/#/charter-partners): Benefits and information for charter companies partnering with BuraCrew.
+- [FAQ](/#/faq): Answers about verification, bookings, pricing, and how BuraCrew works.
+- [Register](/register.html): Create a skipper or charter company account.
+- [Login](/login.html): Sign in to access dashboards and crew tools.

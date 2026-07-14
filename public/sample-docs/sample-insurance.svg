@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600" font-family="Arial, sans-serif">
+  <rect width="400" height="300" rx="12" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
+  <rect x="0" y="0" width="400" height="60" rx="12" fill="#4a1a5c"/>
+  <rect x="0" y="48" width="400" height="12" fill="#4a1a5c"/>
+  <text x="200" y="35" text-anchor="middle" fill="white" font-size="16" font-weight="bold">INSURANCE CERTIFICATE</text>
+  <text x="200" y="52" text-anchor="middle" fill="#d4a8e0" font-size="9">SAMPLE — FOR DEMONSTRATION PURPOSES ONLY</text>
+  <text x="24" y="90" fill="#455a64" font-size="8" font-weight="bold">INSURED</text>
+  <text x="24" y="104" fill="#1a3a5c" font-size="12">SAMPLE, DEMO USER</text>
+  <text x="24" y="124" fill="#455a64" font-size="8" font-weight="bold">POLICY NUMBER</text>
+  <text x="24" y="138" fill="#1a3a5c" font-size="11" font-family="Courier New">POL-0000-SAMPLE-0000</text>
+  <text x="24" y="158" fill="#455a64" font-size="8" font-weight="bold">TYPE OF COVER</text>
+  <text x="24" y="172" fill="#1a3a5c" font-size="11">Professional Maritime Liability</text>
+  <text x="24" y="192" fill="#455a64" font-size="8" font-weight="bold">COVERAGE AREA</text>
+  <text x="24" y="206" fill="#1a3a5c" font-size="11">Mediterranean Sea &amp; European Waters</text>
+  <text x="24" y="226" fill="#455a64" font-size="8" font-weight="bold">POLICY PERIOD</text>
+  <text x="24" y="240" fill="#1a3a5c" font-size="11">01 JAN 2025 — 31 DEC 2025</text>
+  <text x="200" y="226" fill="#455a64" font-size="8" font-weight="bold">SUM INSURED</text>
+  <text x="200" y="240" fill="#1a3a5c" font-size="11">€ 000,000 SAMPLE</text>
+  <text x="24" y="260" fill="#455a64" font-size="8" font-weight="bold">INSURER</text>
+  <text x="24" y="274" fill="#1a3a5c" font-size="11">SAMPLE MARINE INSURANCE CO.</text>
+  <rect x="24" y="280" width="352" height="1" fill="#dee2e6"/>
+  <text x="200" y="293" text-anchor="middle" fill="#b0bec5" font-size="8">THIS IS A SAMPLE DOCUMENT — NOT A VALID INSURANCE CERTIFICATE</text>
+  <text x="200" y="170" text-anchor="middle" fill="rgba(220,53,69,0.12)" font-size="52" font-weight="bold" transform="rotate(-30 200 170)">SAMPLE</text>
+</svg>

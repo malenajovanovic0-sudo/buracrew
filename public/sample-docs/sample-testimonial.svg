@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="800" height="600" font-family="Arial, sans-serif">
+  <rect width="400" height="300" rx="12" fill="#fffdf8" stroke="#dee2e6" stroke-width="2"/>
+  <rect x="0" y="0" width="400" height="60" rx="12" fill="#5c3a1a"/>
+  <rect x="0" y="48" width="400" height="12" fill="#5c3a1a"/>
+  <text x="200" y="35" text-anchor="middle" fill="white" font-size="16" font-weight="bold">LETTER OF RECOMMENDATION</text>
+  <text x="200" y="52" text-anchor="middle" fill="#e0c8a8" font-size="9">SAMPLE — FOR DEMONSTRATION PURPOSES ONLY</text>
+  <text x="24" y="86" fill="#455a64" font-size="9">To Whom It May Concern,</text>
+  <text x="24" y="106" fill="#2d2d2d" font-size="9">It is with great pleasure that I recommend DEMO USER as a professional</text>
+  <text x="24" y="120" fill="#2d2d2d" font-size="9">skipper. During our time working together, they demonstrated exceptional</text>
+  <text x="24" y="134" fill="#2d2d2d" font-size="9">seamanship, leadership, and dedication to the safety of all on board.</text>
+  <text x="24" y="154" fill="#2d2d2d" font-size="9">Their knowledge of Mediterranean waters is outstanding, and their ability</text>
+  <text x="24" y="168" fill="#2d2d2d" font-size="9">to handle challenging conditions was consistently impressive. I would not</text>
+  <text x="24" y="182" fill="#2d2d2d" font-size="9">hesitate to recommend them for any charter operation.</text>
+  <text x="24" y="210" fill="#455a64" font-size="9">Sincerely,</text>
+  <text x="24" y="228" fill="#2d2d2d" font-size="10" font-weight="bold">SAMPLE CHARTER COMPANY</text>
+  <text x="24" y="244" fill="#455a64" font-size="9">Fleet Manager — Sample Marina, Croatia</text>
+  <text x="24" y="260" fill="#455a64" font-size="9">01 January 2024</text>
+  <line x1="24" y1="270" x2="180" y2="270" stroke="#b0bec5" stroke-width="1"/>
+  <text x="24" y="282" fill="#b0bec5" font-size="8">Authorised Signature</text>
+  <text x="300" y="260" fill="#b0bec5" font-size="8">[COMPANY STAMP]</text>
+  <rect x="280" y="240" width="96" height="40" rx="4" fill="none" stroke="#b0bec5" stroke-width="1" stroke-dasharray="3"/>
+  <text x="200" y="170" text-anchor="middle" fill="rgba(220,53,69,0.1)" font-size="52" font-weight="bold" transform="rotate(-30 200 170)">SAMPLE</text>
+</svg>

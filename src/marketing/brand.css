@@ -1,0 +1,393 @@
+/* ── Fluid container — centered, max-capped, never stretches on 4K ── */
+.bura-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;        /* 320px mobile */
+  padding-right: 1rem;
+}
+@media (min-width: 360px) {
+  .bura-container { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+@media (min-width: 768px) {
+  .bura-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .bura-container { padding-left: 2rem; padding-right: 2rem; }
+}
+@media (min-width: 1440px) {
+  .bura-container {
+    max-width: 1320px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1920px) {
+  .bura-container {
+    max-width: 1440px;
+  }
+}
+
+/* ── Typography fluid scale ── */
+:root {
+  --text-hero: clamp(2.4rem, 7vw, 7.5rem);
+  --text-h2: clamp(1.75rem, 3.5vw, 3.2rem);
+  --text-h3: clamp(1.2rem, 2vw, 1.75rem);
+  --text-body: clamp(0.9375rem, 1.1vw, 1.125rem); /* 15px → 18px */
+  --space-section: clamp(4rem, 8vw, 8rem);
+}
+
+/* ── Section vertical rhythm ── */
+.bura-section {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+/* Scoped brand styles for the new marketing site. Nothing here leaks into the existing app. */
+.bura-site {
+  font-family: "Red Hat Display", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  font-optical-sizing: auto;
+
+  /* Brandbook palette (weight order: white, Flagship Blue, Graphite Hull, Ocean Depth, Signal Yellow) */
+  --brand-blue: #093c80;
+  --brand-graphite: #2b3537;
+  --brand-ocean: #3a6399;
+  --brand-signal: #fff27d;
+  --brand-cream: #f0f3f8;
+
+  background-color: var(--brand-cream);
+  color: var(--brand-graphite);
+  -webkit-font-smoothing: antialiased;
+
+  /* Permanent horizontal lock: no accidental sideways scroll on any screen.
+     `clip` (not `hidden`) doesn't create a scroll container, so the sticky
+     step panel on How-It-Works keeps sticking. */
+  overflow-x: clip;
+}
+
+.bura-logo {
+  display: inline-block;
+}
+.bura-logo svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+/* Slow, refined entrance. Reduced-motion users get the final state instantly. */
+.bura-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: bura-rise 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes bura-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CSS ocean fallback — used when no video src is set */
+.bura-ocean-bg {
+  background: linear-gradient(160deg, #093c80 0%, #093c80 30%, #3a6399 55%, #3a6399 80%, #093c80 100%);
+  animation: bura-ocean-shift 18s ease-in-out infinite alternate;
+}
+@keyframes bura-ocean-shift {
+  0%   { filter: hue-rotate(0deg) brightness(1);   background-position: 0% 50%; }
+  33%  { filter: hue-rotate(8deg) brightness(1.06); }
+  66%  { filter: hue-rotate(-5deg) brightness(0.94); }
+  100% { filter: hue-rotate(4deg) brightness(1.02);  background-position: 100% 50%; }
+}
+
+/* Subtle animated water caustics overlay on the ocean bg */
+.bura-ocean-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 60%, rgba(58,99,153,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 75% 35%, rgba(9,60,128,0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 100% 60% at 50% 80%, rgba(8,25,46,0.4) 0%, transparent 70%);
+  animation: bura-caustic 12s ease-in-out infinite alternate;
+}
+@keyframes bura-caustic {
+  from { opacity: 0.7; transform: scale(1) translateY(0); }
+  to   { opacity: 1;   transform: scale(1.04) translateY(-8px); }
+}
+
+/* ── Scroll reveal: content eases up as it enters the viewport ── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* staggered children inherit the same easing; delay is set inline by JS */
+[data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+[data-reveal].is-in [data-reveal-stagger] > *,
+[data-reveal-stagger].is-in > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hover life ── */
+/* cards that lift on hover */
+.bura-lift {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.bura-lift:hover {
+  transform: translateY(-6px);
+}
+
+/* premium solid button: gradient, depth, lift + arrow slide on hover */
+.bura-btn {
+  position: relative;
+  background: linear-gradient(135deg, #3a6399 0%, #3a6399 55%, #3a6399 100%);
+  box-shadow: 0 10px 26px -12px rgba(58,99,153, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
+  overflow: hidden;
+}
+.bura-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bura-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px -14px rgba(58,99,153, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  filter: brightness(1.06);
+}
+.bura-btn:hover::before {
+  transform: translateX(120%);
+}
+.bura-arrow {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bura-btn:hover .bura-arrow,
+.group:hover .bura-arrow {
+  transform: translateX(4px);
+}
+
+/* premium role chip: gradient depth, lifts and brightens on hover */
+.bura-chip {
+  background: linear-gradient(135deg, #093c80 0%, #093c80 55%, #093c80 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 22px -12px rgba(9, 60, 128, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
+}
+.bura-chip:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -14px rgba(9, 60, 128, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  filter: brightness(1.12);
+}
+
+/* a soft pulsing halo around the signal dot */
+.bura-dot {
+  position: relative;
+}
+.bura-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--brand-signal);
+  opacity: 0.5;
+  animation: bura-pulse 2.4s ease-out infinite;
+}
+@keyframes bura-pulse {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  70% { transform: scale(2); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* logbook rows: gentle highlight when hovered */
+.bura-row {
+  border-radius: 10px;
+  margin: 0 -8px;
+  padding: 4px 8px;
+  transition: background 0.3s ease;
+}
+.bura-row:hover {
+  background: rgba(9, 60, 128, 0.05);
+}
+
+/* animated underline for nav / text links */
+.bura-underline {
+  position: relative;
+}
+.bura-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1.5px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bura-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+/* current page: underline stays on, in signal yellow */
+.bura-underline.is-active::after {
+  transform: scaleX(1);
+  background: #fff27d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal].is-in [data-reveal-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none;
+  }
+  .bura-lift:hover,
+  .bura-chip:hover,
+  .bura-btn:hover {
+    transform: none;
+  }
+  .bura-dot::after,
+  .bura-btn::before {
+    animation: none;
+    display: none;
+  }
+  .bura-rise {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .bura-wind {
+    animation: none;
+  }
+  .bura-kenburns {
+    animation: none;
+  }
+}
+
+/* ── Ken Burns slow zoom on hero video ── */
+.bura-kenburns {
+  animation: bura-kenburns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes bura-kenburns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* ── Bura wave motif (designer wave art in navy headers) ── */
+.bura-wind {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.bura-wind img {
+  display: block;
+}
+
+/* ── Step panel swap (StepScroller) ── */
+.anim-swap { animation: bura-swap .45s cubic-bezier(0.215,0.61,0.355,1) both; }
+@keyframes bura-swap {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-swap { animation: none; }
+}
+
+/* ── Brand polish: the details that make it feel designed, not generated ── */
+
+/* text selection in brand colors */
+.bura-site ::selection {
+  background: #fff27d;
+  color: #093c80;
+}
+
+/* keyboard focus — visible, branded, never the browser default blue */
+.bura-site a:focus-visible,
+.bura-site button:focus-visible {
+  outline: 2px solid #fff27d;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* slim branded scrollbar (WebKit) */
+.bura-site::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 10px;
+}
+body::-webkit-scrollbar-track {
+  background: #f0f3f8;
+}
+body::-webkit-scrollbar-thumb {
+  background: #3a6399;
+  border-radius: 8px;
+  border: 2px solid #f0f3f8;
+}
+body::-webkit-scrollbar-thumb:hover {
+  background: #093c80;
+}
+
+/* smooth anchor scrolling, but not for people who asked for less motion */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Red Hat Display runs wide — tighten display sizes so headlines feel set, not typed */
+.bura-site h1 {
+  letter-spacing: -0.025em;
+}
+.bura-site h2 {
+  letter-spacing: -0.02em;
+}
+
+/* route-change fade: each page breathes in instead of snapping */
+.bura-page-enter {
+  animation: bura-page-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes bura-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bura-page-enter { animation: none; }
+}
+
+/* footer links that lead nowhere yet — honest about it, not broken */
+.bura-link-soon {
+  cursor: default;
+  opacity: 0.45;
+}
+.bura-link-soon:hover {
+  color: inherit !important;
+}
